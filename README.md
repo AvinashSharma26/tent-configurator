@@ -5,8 +5,8 @@ An interactive product configurator, modelled on the MVP Visuals 10×10 canopy t
 the result live on a 3D model. A pricing service quotes the price, the design goes into a
 Shopify cart payload, and the app generates a production PDF.
 
-- **Live demo:** _see the repository "About" section_
-- **Embed demo (Shopify-style product page with the configurator in an iframe):** `/embed-demo.html`
+- **Live demo:** https://tent-configurator-ten.vercel.app
+- **Embed demo** (store page with the configurator in an iframe): https://tent-configurator-ten.vercel.app/embed-demo.html
 
 ## Features
 

@@ -161,6 +161,11 @@ button:disabled {
 }
 .btn-row > .btn {
   flex: 1;
+  min-width: 0;
+}
+.tool-panel .btn-row > .btn {
+  padding: 8px 6px;
+  font-size: 12px;
 }
 .icon-btn {
   border: 0;
@@ -240,6 +245,7 @@ button:disabled {
   width: 272px;
   max-height: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--panel);
   border-radius: var(--radius);
   box-shadow: var(--shadow);

@@ -35,7 +35,7 @@ export function createDefaultConfiguration(product: ProductDefinition): Configur
     quantity: 1,
     sections: Object.fromEntries(product.sections.map((s) => [s.id, { color: product.defaultSectionColor }])),
     layers: [
-      createTextLayer('roof_front', { text: 'YOUR BRAND', size: 0.13, y: 0.66 }),
+      createTextLayer('roof_front', { text: 'YOUR BRAND', size: 0.085, y: 0.74 }),
       createTextLayer('valance_front', { text: 'www.yourbrand.com', size: 0.055, y: 0.5, bold: false }),
     ],
     assets: {},
