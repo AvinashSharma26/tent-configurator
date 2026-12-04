@@ -32,7 +32,7 @@ interface Props {
   selectedLayerId: string | null;
   activeSectionId: string | null;
   onSelectLayer: (id: string | null) => void;
-  onSelectSection: (id: string | null) => void;
+  onSelectSection: (id: string) => void;
   dispatch: Dispatch<ConfigAction>;
   canUndo: boolean;
   canRedo: boolean;
