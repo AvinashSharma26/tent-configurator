@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Embed demo – configurator inside a store page</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #fff; color: #161616; }
+    header { background: #161616; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; }
+    header b { color: #f0b041; }
+    main { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    iframe { width: 100%; height: 860px; border: 1px solid #e4e1dc; border-radius: 12px; }
+    #log { font: 12px/1.5 ui-monospace, monospace; background: #15171c; color: #cfe; padding: 12px; border-radius: 10px; max-height: 220px; overflow: auto; white-space: pre-wrap; }
+    .cart { background: #f0b041; color: #1a1302; padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header><span><b>DEMO STORE</b> · Logo Canopy Tents</span><span class="cart" id="cart">Cart (0)</span></header>
+  <main>
+    <p>This page simulates a Shopify product page. The configurator runs in an <code>&lt;iframe&gt;</code>; this
+      parent page plays the role of the theme snippet (<code>embed/shopify-snippet.liquid</code>) and answers
+      <code>configurator:add-to-cart</code> messages with a mocked <code>/cart/add.js</code>.</p>
+    <iframe id="cfg" src="/?embed=1&shop=1&product=canopy-tent" title="Tent configurator"></iframe>
+    <h3>postMessage log</h3>
+    <div id="log"></div>
+  </main>
+  <script>
+    var frame = document.getElementById('cfg');
+    var log = document.getElementById('log');
+    var count = 0;
+    function write(msg) { log.textContent = new Date().toLocaleTimeString() + '  ' + msg + '\n' + log.textContent; }
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || !e.data || !e.data.type) return;
+      if (e.data.type === 'configurator:change') {
+        write('change → total ' + e.data.total + ' ' + e.data.currency + ' (variant ' + e.data.variantId + ')');
+      } else if (e.data.type === 'configurator:add-to-cart') {
+        write('add-to-cart → POST /cart/add.js ' + JSON.stringify(e.data.payload));
+        setTimeout(function () {
+          count += e.data.payload.items[0].quantity;
+          document.getElementById('cart').textContent = 'Cart (' + count + ')';
+          frame.contentWindow.postMessage({ type: 'configurator:cart-result', requestId: e.data.requestId, ok: true,
+            message: 'Parent store page received the payload and added it to its (mock) cart.', cartUrl: '/cart' }, '*');
+        }, 300);
+      } else {
+        write(e.data.type);
+      }
+    });
+  </script>
+</body>
+</html>
